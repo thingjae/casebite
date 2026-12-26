@@ -198,7 +198,7 @@ function setTab(v) {
 function renderRole() {
   $('#quiz').className = 'card';
   $('#quiz').innerHTML = `<h2 style="font-size:26px;font-weight:800">관심 있는 분야를 골라 주세요</h2>
-    <p class="sub" style="margin:8px 0 0">하루 3문항이에요. 2문항은 공통 문제, 1문항은 고른 분야 문제예요.<br>분야는 맨 아래에서 언제든 바꿀 수 있어요.</p>
+    <p class="sub" style="margin:8px 0 0">하루 3문항이에요. 2문항은 고른 분야 문제, 1문항은 모두가 같이 푸는 공통 문제예요.<br>분야는 맨 아래에서 언제든 바꿀 수 있어요.</p>
     <p class="sub" style="margin:10px 0 0;font-size:13px">이미 내려진 결정을 공개 자료로 풀어 보는 퀴즈예요. 정답이 앞으로의 결정에도 맞는다는 뜻은 아니에요.</p>
     <div class="roles">${DOMS.map(([id, l]) => `<button type="button" data-dom="${id}">${esc(l)}</button>`).join('')}</div>`;
 }
@@ -394,7 +394,7 @@ async function open(id) {
   try {
     const raw = await load(id), dom = store.get('domain', null);
     const mine = ((raw.domains || {})[dom] || []).map(q => ({...q, _dom: domLabel(dom)}));
-    set = raw.questions ? raw : {...raw, questions: [...(raw.common || []), ...mine]};
+    set = raw.questions ? raw : {...raw, questions: [...mine, ...(raw.common || [])]};
     res = {answers: {}, unknown: [], ...store.get('res:' + id, {})};
     res.unknown = Array.isArray(res.unknown) ? res.unknown : [];
     const first = set.questions.findIndex(q => !res.answers[q.id]);
