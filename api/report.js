@@ -19,7 +19,8 @@ export default async function handler(req, res) {
   try {
     if (process.env.REPORT_KEY) params.set('key', process.env.REPORT_KEY);
     const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}${params}`, { redirect: 'follow' });
-    if (!r.ok) throw new Error(String(r.status));
+    const text = (await r.text()).trim();
+    if (!r.ok || text !== 'ok') throw new Error(text.slice(0, 40) || String(r.status));
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(502).json({ ok: false, error: 'upstream' });
