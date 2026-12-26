@@ -17,7 +17,8 @@ export default async function handler(req, res) {
     content, contact: cut(b.contact, 200),
   });
   try {
-    const r = await fetch(`${url}?${params}`, { redirect: 'follow' });
+    if (process.env.REPORT_KEY) params.set('key', process.env.REPORT_KEY);
+    const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}${params}`, { redirect: 'follow' });
     if (!r.ok) throw new Error(String(r.status));
     return res.status(200).json({ ok: true });
   } catch (e) {
