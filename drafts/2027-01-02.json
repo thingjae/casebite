@@ -1,0 +1,527 @@
+{
+  "id": "2027-01-02",
+  "date": "2027-01-02",
+  "title": "보여 주는 방식이 바꾸는 행동",
+  "topics": [
+    "리뷰 설계",
+    "데이터 신뢰",
+    "기본값"
+  ],
+  "common": [
+    {
+      "id": "c1",
+      "level": "보통",
+      "topic": "신규 서비스 검증",
+      "prompt": "KT는 새 통신 브랜드 '냅냅'을 내놨어요. 요금제는 월 5만 5천 원짜리 5G 무제한 하나뿐이고, 데이터를 적게 쓴 달에는 포인트를 더 돌려줘요. 앱과 홈페이지에서만 가입할 수 있고, 슬로건은 '신경 끌 자유'예요. KT 안에서 가장 싼 요금제는 아니라고 회사도 인정했어요. 요금제를 하나로 줄인 이유로 가장 알맞은 것은?",
+      "options": [
+        {
+          "id": "a",
+          "text": "가장 싼 요금으로 알뜰폰 고객을 모두 데려오려고"
+        },
+        {
+          "id": "b",
+          "text": "데이터를 덜 쓰게 해서 통신망 투자를 멈추려고"
+        },
+        {
+          "id": "c",
+          "text": "요금제를 비교하고 고르는 수고 자체를 없애려고"
+        },
+        {
+          "id": "d",
+          "text": "대리점 판매를 늘려 오프라인 매출을 키우려고"
+        }
+      ],
+      "answer": "c",
+      "explanation": "통신 요금제는 종류가 많아 비교하고 고르는 일 자체가 고객에게 부담이었어요. 하나로 줄이고, 적게 쓴 달은 포인트로 돌려주면 '내게 맞는 요금제가 뭘까' 고민할 필요가 없어져요. 가격보다 고민을 없애는 경험을 파는 설계예요.",
+      "validity": {
+        "level": "official",
+        "why": "단일 요금제, 포인트 환급 구조, 온라인 전용, '신경 끌 자유' 슬로건, 가장 싼 요금제가 아니라는 설명은 출시 간담회 보도로 확인돼요.",
+        "others": {
+          "a": "KT는 냅냅이 가장 싼 요금제는 아니라고 밝혔어요. 가격이 아니라 편함으로 승부해요.",
+          "b": "포인트는 적게 쓴 달의 보상이에요. 망 투자와는 관계없어요.",
+          "d": "냅냅은 대리점에서 가입할 수 없는 온라인 전용이에요."
+        },
+        "sources": [
+          {
+            "title": "시대일보: KT 냅냅 (2026.12.1)",
+            "url": "https://www.sidae.com/article/2026120112295498795"
+          },
+          {
+            "title": "CEO스코어데일리: 5G 무제한 월 5만5000원 단일 요금제…이용량 따라 최대 1만5000포인트 적립",
+            "url": "https://ceoscoredaily.com/page/view/2026120116441124274"
+          }
+        ]
+      }
+    }
+  ],
+  "domains": {
+    "commerce": [
+      {
+        "id": "com1",
+        "level": "보통",
+        "topic": "리뷰 설계",
+        "prompt": "배달의민족은 리뷰를 쓸 때 배달과 음식에 별점을 따로 매기게 하고, 가게 평균 별점에는 음식 별점만 반영하기로 했어요. 그동안은 배달이 늦은 불만이 음식과 상관없이 가게 별점을 깎는다는 사장님들의 불만이 컸어요. 이 개편의 효과로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "별점이 모두 올라가서 손님이 더 많이 주문한다"
+          },
+          {
+            "id": "b",
+            "text": "리뷰를 쓰는 데 걸리는 시간이 훨씬 짧아진다"
+          },
+          {
+            "id": "c",
+            "text": "나쁜 리뷰를 사장님이 직접 지울 수 있게 된다"
+          },
+          {
+            "id": "d",
+            "text": "가게 탓이 아닌 문제가 가게 점수를 깎지 않는다"
+          }
+        ],
+        "answer": "d",
+        "explanation": "별점 하나에 음식과 배달이 섞여 있었어요. 나눠서 받으면 늦은 배달은 배달 점수에만 남고, 가게 별점은 음식만 보여 줘요. 손님도 무엇이 좋고 나쁜지 더 정확히 알 수 있어요. 배민은 배달 별점을 라이더 개인 평가에는 쓰지 않는다고 밝혔어요.",
+        "validity": {
+          "level": "official",
+          "why": "배달·음식 별점 분리와 가게 평균 별점 산정 방식은 보도로 확인돼요.",
+          "others": {
+            "a": "항목을 나눈다고 점수가 모두 오르지는 않아요.",
+            "b": "항목이 늘어나 오히려 시간이 더 걸릴 수 있어요.",
+            "c": "리뷰 삭제 권한과는 관계없어요."
+          },
+          "sources": [
+            {
+              "title": "CEO스코어데일리: 리뷰 작성 화면 개편…배달 별점 신설해 음식 평가와 분리 (2026.11.17)",
+              "url": "https://www.ceoscoredaily.com/page/view/2026111710264057017"
+            },
+            {
+              "title": "비즈워치: 배민 리뷰 개편",
+              "url": "https://news.bizwatch.co.kr/article/consumer/2026/11/17/0010"
+            }
+          ]
+        }
+      },
+      {
+        "id": "com2",
+        "level": "어려움",
+        "topic": "오프라인 전략",
+        "prompt": "무신사는 '오프라인 스토어 2.0' 전략으로 편집숍 무신사 스토어 강남점과 명동점을 내년 1월 닫고, 외국인과 1020이 몰리는 성수·홍대에 집중하기로 했어요. 대신 신발·뷰티·가방처럼 한 품목을 깊게 보여 주는 전문 매장은 늘리고, 자체 브랜드({{pb}}) 매장 확장도 이어가요. 이 재편의 논리로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "상권별 성과를 보고, 잘 되는 곳과 형태에 매장을 몰아준다"
+          },
+          {
+            "id": "b",
+            "text": "온라인 판매를 줄이고 앞으로는 오프라인 매장만 키운다"
+          },
+          {
+            "id": "c",
+            "text": "강남·명동에는 쇼핑하는 손님이 거의 없어서 문을 닫는다"
+          },
+          {
+            "id": "d",
+            "text": "자체 브랜드 매장도 모두 닫기 위한 첫 단계로 정리한다"
+          }
+        ],
+        "answer": "a",
+        "explanation": "오프라인 매장은 임대료와 인력이 큰 고정비예요. 무신사는 2023년 첫 편집숍 이후 상권과 매장 형태별로 성과를 쌓았고, 그 결과를 보고 핵심 상권과 전문 매장에 자원을 몰았어요. 늘리기만 하는 게 아니라 접을 곳을 고르는 것도 확장 전략이에요.",
+        "validity": {
+          "level": "interp",
+          "why": "강남·명동 편집숍 종료, 성수·홍대 집중, 전문 매장 확대는 보도로 확인돼요. 재편 논리는 해석이에요.",
+          "others": {
+            "b": "온라인을 줄인다는 내용은 없어요. 오프라인 안에서 배치를 바꾸는 거예요.",
+            "c": "손님이 없다는 근거는 없어요. 회사는 상권별 운영 성과를 기준으로 들었어요.",
+            "d": "자체 브랜드 매장은 오히려 계속 늘린다고 했어요."
+          },
+          "sources": [
+            {
+              "title": "지디넷코리아: 무신사 '오프라인 스토어 2.0' (2026.12.24)",
+              "url": "https://zdnet.co.kr/view?no=20261224130114"
+            },
+            {
+              "title": "연합뉴스(한민족센터): 무신사, 홍대·성수 등 핵심 상권 중심 재편",
+              "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1458963"
+            }
+          ]
+        }
+      }
+    ],
+    "fintech": [
+      {
+        "id": "fin1",
+        "level": "보통",
+        "topic": "데이터 해석",
+        "prompt": "토스는 마이데이터 이용자 리포트에서, 이용자가 평균 16개 금융 계좌를 연결했지만 실제로 거래가 일어나는 계좌는 10개 정도라고 밝혔어요. 이 차이에서 금융 앱 PM이 찾을 수 있는 기회로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "연결 계좌 수를 16개 이하로 제한하는 기능"
+          },
+          {
+            "id": "b",
+            "text": "잠든 계좌를 정리하거나 다시 쓰게 돕는 기능"
+          },
+          {
+            "id": "c",
+            "text": "거래 없는 계좌의 연결을 모두 끊는 기능"
+          },
+          {
+            "id": "d",
+            "text": "연결 계좌가 많을수록 수수료를 받는 기능"
+          }
+        ],
+        "answer": "b",
+        "explanation": "연결은 했지만 쓰지 않는 계좌는 이자, 혜택, 잔액을 놓치고 있을 수 있어요. 이런 계좌를 찾아 해지나 활용을 돕는 기능은 이용자에게 바로 이득이 보이는 서비스가 돼요.",
+        "validity": {
+          "level": "interp",
+          "why": "연결 계좌 16개, 실거래 10개 수치는 토스 공식 리포트로 확인돼요. 기회는 해석이에요.",
+          "others": {
+            "a": "연결을 막으면 전체 자산을 보는 마이데이터의 장점이 줄어요.",
+            "c": "이용자 동의 없이 연결을 끊으면 오히려 불편해져요.",
+            "d": "연결 수로 수수료를 받는 건 이용자에게 손해예요."
+          },
+          "sources": [
+            {
+              "title": "토스 뉴스룸: 토스인사이트 마이데이터 리포트",
+              "url": "https://toss.im/newsroom/tossinsight-mydata-report"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fin2",
+        "level": "보통",
+        "topic": "AI 코치",
+        "prompt": "카카오페이는 {{mydata}} 소비 내역을 분석해 조언하는 'AI 코치'를 내놨어요. 예산을 정하면 지출 속도를 점검해 넘칠 것 같을 때 미리 알려 주고, 점검이 필요한 구독 서비스도 짚어 줘요. 지출 그래프만 보여 주던 가계부보다 나은 점으로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "지출 내역을 더 많이 저장할 수 있다"
+          },
+          {
+            "id": "b",
+            "text": "카드를 쓸 때마다 결제를 대신 막아 준다"
+          },
+          {
+            "id": "c",
+            "text": "숫자 해석을 대신해, 바로 할 행동을 알려 준다"
+          },
+          {
+            "id": "d",
+            "text": "가계부를 쓸 필요가 없게 소비를 기록하지 않는다"
+          }
+        ],
+        "answer": "c",
+        "explanation": "그래프는 '많이 썼다'는 건 보여 주지만, 무엇을 바꿔야 할지는 이용자가 직접 해석해야 했어요. AI 코치는 그 해석을 대신해 '배달비를 이만큼 줄이면 된다'처럼 행동으로 바꿔 줘요.",
+        "validity": {
+          "level": "interp",
+          "why": "AI 코치의 예산 점검·구독 안내 기능은 보도로 확인돼요. 차이점은 해석이에요.",
+          "others": {
+            "a": "저장량은 이 기능의 핵심이 아니에요.",
+            "b": "결제를 막는 기능은 없어요.",
+            "d": "AI 코치도 소비 기록을 바탕으로 해요. 틀린 전제예요."
+          },
+          "sources": [
+            {
+              "title": "SBS Biz: 카카오페이, 소비 관리하는 'AI 코치' 출시",
+              "url": "https://biz.sbs.co.kr/amp/article/20000326469"
+            },
+            {
+              "title": "전자신문: 카카오페이, AI가 소비 코치한다…'AI코치' 출시 (2026.8.4)",
+              "url": "https://m.etnews.com/20260804000126"
+            }
+          ]
+        }
+      }
+    ],
+    "content": [
+      {
+        "id": "con1",
+        "level": "보통",
+        "topic": "광고 형식",
+        "prompt": "유튜브는 창작자가 영상에 넣은 협찬 구간을 고정해 두지 않고, 캠페인이 끝나면 빼거나 다른 브랜드 협찬으로 바꿔 끼울 수 있는 '바꿔 끼우는 협찬 슬롯'을 2026년 일부 창작자와 시범 운영하고 있어요. 이 기능이 창작자에게 주는 가장 큰 이점은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "협찬을 받으려면 꼭 새 영상을 만들어야 한다"
+          },
+          {
+            "id": "b",
+            "text": "유튜브 광고가 영상에서 모두 사라진다"
+          },
+          {
+            "id": "c",
+            "text": "협찬 계약을 유튜브가 대신 맺어 수익이 준다"
+          },
+          {
+            "id": "d",
+            "text": "인기 있는 옛 영상으로도 협찬 수익을 낸다"
+          }
+        ],
+        "answer": "d",
+        "explanation": "협찬은 보통 영상을 올릴 때 한 번 들어가고 끝나요. 하지만 영상은 몇 년씩 조회수가 쌓이죠. 협찬 구간을 바꿔 끼울 수 있으면 오래된 영상의 조회수도 새 협찬 수익으로 이어져요.",
+        "validity": {
+          "level": "official",
+          "why": "협찬 구간 교체 기능과 2026년 시범 운영은 유튜브 공식 블로그와 보도로 확인돼요.",
+          "others": {
+            "a": "오히려 새 영상 없이도 협찬을 받을 수 있게 하는 기능이에요.",
+            "b": "기존 유튜브 광고는 그대로예요.",
+            "c": "수익이 준다는 건 근거 없는 추측이에요."
+          },
+          "sources": [
+            {
+              "title": "YouTube Blog: Made On YouTube 2025 – Brand Partnerships",
+              "url": "https://blog.youtube/news-and-events/earn-more-with-brand-partnerships/"
+            },
+            {
+              "title": "Digiday: YouTube’s dynamic brand insertions could unlock the upfront market for creators",
+              "url": "https://digiday.com/future-of-tv/future-of-tv-briefing-youtubes-dynamic-brand-insertions-could-unlock-the-upfront-market-for-creators"
+            }
+          ]
+        }
+      },
+      {
+        "id": "con2",
+        "level": "보통",
+        "topic": "형식 확장",
+        "prompt": "인스타그램은 최대 90분짜리 가로형 긴 영상 형식 'Features'를 일부 창작자와 시험하기 시작했어요. 대표 애덤 모세리는 오랫동안 긴 영상에 반대해 왔다고 스스로 말했고, 시험 대상으로는 지금 주로 유튜브에 올리는 팟캐스터·코미디언 같은 창작자를 겨냥했어요. 이 시도의 배경으로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "긴 영상 창작자와 시청 시간을 유튜브에 뺏기지 않으려고"
+          },
+          {
+            "id": "b",
+            "text": "짧은 영상 기능을 모두 없애고 긴 영상만 남기려고"
+          },
+          {
+            "id": "c",
+            "text": "긴 영상은 서버 비용이 거의 들지 않아서"
+          },
+          {
+            "id": "d",
+            "text": "이용자들이 사진 기능을 더 이상 쓰지 않아서"
+          }
+        ],
+        "answer": "a",
+        "explanation": "짧은 영상만으로는 긴 콘텐츠를 만드는 창작자와 그 시청 시간을 붙잡기 어려워요. 그 시간은 주로 유튜브로 가요. 반대하던 대표까지 방향을 바꾼 건, 긴 영상 시장을 계속 내주기 어렵다는 판단이에요. 인스타그램은 2022년 긴 영상 앱 IGTV를 접은 적이 있어, 이번이 두 번째 도전이에요.",
+        "validity": {
+          "level": "interp",
+          "why": "Features 시험과 90분 길이, 모세리 발언, 겨냥한 창작자층은 보도로 확인돼요. 배경은 해석이에요.",
+          "others": {
+            "b": "짧은 영상은 그대로 핵심이에요.",
+            "c": "긴 영상은 오히려 비용이 더 들어요.",
+            "d": "사진 기능은 여전히 많이 쓰여요. 근거 없는 전제예요."
+          },
+          "sources": [
+            {
+              "title": "TechRepublic: Instagram Tests 90-Minute Horizontal Videos Called Features",
+              "url": "https://www.techrepublic.com/article/news-instagram-features-90-minute-horizontal-videos/"
+            },
+            {
+              "title": "The Next Web: Instagram tests 90-minute horizontal videos called Features",
+              "url": "https://thenextweb.com/news/instagram-tests-90-minute-horizontal-videos-called-features"
+            }
+          ]
+        }
+      }
+    ],
+    "ai": [
+      {
+        "id": "ai1",
+        "level": "보통",
+        "topic": "한도 변경 반발",
+        "prompt": "구글은 AI Pro 요금제의 이용 한도를 더 엄격하게 바꿨고, 이용자들의 불만이 크게 늘었다는 보도가 나왔어요. 같은 돈을 내는데 쓸 수 있는 양이 줄었다고 느낀 거예요. 이런 변경을 할 때 반발을 줄이는 방법으로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "아무 공지 없이 조용히 한도를 줄인다"
+          },
+          {
+            "id": "b",
+            "text": "미리 알리고 남은 양을 보여 준다"
+          },
+          {
+            "id": "c",
+            "text": "한도 대신 요금을 몰래 올려서 맞춘다"
+          },
+          {
+            "id": "d",
+            "text": "불만 글을 모두 지워서 반발을 숨긴다"
+          }
+        ],
+        "answer": "b",
+        "explanation": "한도가 줄어드는 것 자체보다, 모르는 사이 막히는 경험이 더 큰 불만을 만들어요. 변경을 미리 알리고 남은 양을 늘 볼 수 있게 하면 이용자는 대비할 수 있고 신뢰도 덜 깎여요.",
+        "validity": {
+          "level": "interp",
+          "why": "한도 강화와 반발은 보도로 확인돼요. 대응 방법은 해석이에요.",
+          "others": {
+            "a": "조용히 바꾸면 발견했을 때 반발이 더 커져요.",
+            "c": "몰래 올리는 건 신뢰를 더 크게 깎아요.",
+            "d": "불만을 숨기는 건 문제를 키울 뿐이에요."
+          },
+          "sources": [
+            {
+              "title": "Android Authority: Google quietly nerfed its AI Pro plan (2026.5.20)",
+              "url": "https://www.androidauthority.com/google-ai-pro-usage-limits-3669063/"
+            },
+            {
+              "title": "9to5Google: Gemini’s new usage limits are live, and users already seem frustrated (2026.5.21)",
+              "url": "https://9to5google.com/2026/05/21/gemini-usage"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ai2",
+        "level": "어려움",
+        "topic": "데이터 기본값",
+        "prompt": "GitHub는 2026년 4월 24일부터 Copilot Free·Pro·Pro+ 개인 이용자의 사용 데이터를 AI 학습에 쓰는 것을 기본으로 켜고, 원하지 않으면 설정에서 직접 끄게 했어요. 계약으로 보호받는 Business·Enterprise 고객은 빠졌어요. 이 기본값 설정의 가장 큰 위험은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "학습 데이터가 너무 적어져 모델이 나빠진다"
+          },
+          {
+            "id": "b",
+            "text": "기업 고객의 코드가 모두 공개되어 버린다"
+          },
+          {
+            "id": "c",
+            "text": "이용자가 너무 빨리 끄는 법을 배워 버린다"
+          },
+          {
+            "id": "d",
+            "text": "모르는 사이 내 코드가 쓰인다는 불신이 커진다"
+          }
+        ],
+        "answer": "d",
+        "explanation": "기본값은 대부분 사람이 그대로 둬요. 그래서 학습 데이터는 많이 모이지만, 나중에 '내 코드가 동의 없이 쓰였다'고 느끼는 사람이 생기면 신뢰 문제가 커져요. 개발자에게 코드는 민감한 자산이라 반발도 클 수 있어요.",
+        "validity": {
+          "level": "official",
+          "why": "적용 날짜, 대상 요금제, 옵트아웃 방식, 기업 고객 제외는 보도로 확인돼요. 위험 판단은 해석이에요.",
+          "others": {
+            "a": "기본으로 켜면 오히려 데이터가 많이 모여요.",
+            "b": "기업 고객은 이번 변경에서 빠졌어요. 근거 없는 보기예요.",
+            "c": "끄는 법을 아는 건 위험이 아니라 이용자 권리예요."
+          },
+          "sources": [
+            {
+              "title": "The Decoder: GitHub will use Copilot interaction data to train AI models starting April 2026",
+              "url": "https://the-decoder.com/github-will-use-copilot-interaction-data-to-train-ai-models-starting-april-2026/"
+            },
+            {
+              "title": "The New Stack: GitHub will train AI models on your Copilot data",
+              "url": "https://thenewstack.io/github-copilot-interaction-data/"
+            }
+          ]
+        }
+      }
+    ],
+    "saas": [
+      {
+        "id": "saas1",
+        "level": "쉬움",
+        "topic": "가치 추가",
+        "prompt": "피그마는 좌석마다 주던 AI 크레딧을 같은 가격에 2배로 늘렸고, 고객이 따로 신청하지 않아도 자동으로 적용했어요. 앞서 크레딧 한도 적용으로 불만이 있던 뒤였어요. 이 결정의 효과로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "한도 불만을 달래고, AI를 더 써 보게 한다"
+          },
+          {
+            "id": "b",
+            "text": "AI 기능을 곧 유료에서 빼겠다는 신호를 준다"
+          },
+          {
+            "id": "c",
+            "text": "고객이 직접 신청해야만 혜택을 받게 한다"
+          },
+          {
+            "id": "d",
+            "text": "크레딧을 줄여 서버 비용을 아끼게 된다"
+          }
+        ],
+        "answer": "a",
+        "explanation": "한도가 생긴 뒤 '모자란다'는 불만이 있었어요. 같은 가격에 2배를 자동으로 주면 그 불만을 달래고, 더 많이 써 보면서 AI의 가치를 느낄 기회가 늘어요.",
+        "validity": {
+          "level": "interp",
+          "why": "같은 가격에 2배, 자동 적용은 피그마 도움말과 보도로 확인돼요. 효과는 해석이에요.",
+          "others": {
+            "b": "AI를 빼려는 신호가 아니라 더 쓰게 하려는 조치예요.",
+            "c": "신청 없이 자동으로 적용됐어요.",
+            "d": "크레딧을 늘린 거예요. 거꾸로 읽은 보기예요."
+          },
+          "sources": [
+            {
+              "title": "Figma Help: AI credit updates",
+              "url": "https://help.figma.com/hc/en-us/articles/42614902212887"
+            },
+            {
+              "title": "Figma Blog: Updates to AI credits in Figma",
+              "url": "https://www.figma.com/blog/updates-to-ai-credits-in-figma/"
+            }
+          ]
+        }
+      },
+      {
+        "id": "saas2",
+        "level": "어려움",
+        "topic": "외부 에이전트 과금",
+        "prompt": "세일즈포스는 Claude·ChatGPT·Copilot처럼 다른 회사가 만든 AI 에이전트가 자사 플랫폼에 들어와 일할 때의 요금을 발표했어요. 모든 에이전트는 신분을 등록해야 하고, 회사 전체를 위해 일하는 에이전트는 행동 한 번에 1센트나 10센트를 내요. 외부 에이전트를 막지 않고 등록·과금하는 이유로 가장 알맞은 것은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "외부 에이전트를 모두 차단하려는 준비 단계라서"
+          },
+          {
+            "id": "b",
+            "text": "자사 에이전트를 더 이상 만들지 않기로 해서"
+          },
+          {
+            "id": "c",
+            "text": "어떤 에이전트든 자사 플랫폼에서 돈을 벌려고"
+          },
+          {
+            "id": "d",
+            "text": "외부 에이전트는 비용이 전혀 들지 않아서"
+          }
+        ],
+        "answer": "c",
+        "explanation": "고객 데이터는 세일즈포스 안에 있어요. 외부 에이전트를 막으면 고객이 데이터를 옮길 이유가 생기지만, 등록해 쓰게 하면 어떤 AI를 쓰든 세일즈포스를 거쳐야 해요. 행동마다 과금하면 그 길목에서 수익이 나요.",
+        "validity": {
+          "level": "official",
+          "why": "등록 의무와 행동 단위 요금은 세일즈포스 공식 발표와 보도로 확인돼요. 이유는 해석이에요.",
+          "others": {
+            "a": "막는 게 아니라 들이는 방향이에요.",
+            "b": "자사 에이전트는 계속 만들어요.",
+            "d": "외부 에이전트도 데이터 처리 비용이 들어요."
+          },
+          "sources": [
+            {
+              "title": "Salesforce: Agents pricing and packaging update",
+              "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/"
+            },
+            {
+              "title": "Futurum: Salesforce Agent Pricing Meters Outside AI",
+              "url": "https://futurumgroup.com/insights/salesforce-agent-pricing-meters-outside-ai/"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "glossary": {
+    "mydata": {
+      "term": "마이데이터",
+      "def": "여러 금융사에 흩어진 내 거래·자산 정보를 내가 동의한 앱 한곳으로 모아 보는 제도예요.",
+      "example": "은행·카드·보험 내역을 토스나 카카오페이 한 화면에서 보는 것"
+    },
+    "pb": {
+      "term": "자체 브랜드(PB)",
+      "def": "유통사가 직접 기획해 자기 이름으로 파는 상품이에요. 중간 유통 단계가 없어 마진이 높은 편이에요.",
+      "example": "무신사 스탠다드, 이마트 노브랜드"
+    }
+  }
+}
