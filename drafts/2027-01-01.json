@@ -51,7 +51,8 @@
             "url": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
           }
         ]
-      }
+      },
+      "hook": "GitHub는 과금을 바꾸기 전에 왜 '미리보기 청구서'부터 보여 줬을까?"
     }
   ],
   "domains": {

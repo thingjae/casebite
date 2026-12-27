@@ -18,6 +18,8 @@ need(len(s.get("common", [])) == 1, "공통 문항은 1개여야 함")
 for d in DOMS:
     need(len(s.get("domains", {}).get(d, [])) == 2, f"{d} 문항은 2개여야 함")
 need(set(s.get("domains", {})) == set(DOMS), "분야 키가 다름")
+hook = (s.get("common") or [{}])[0].get("hook", "")
+need(0 < len(hook) <= 60, f"공통 문항 hook은 1~60자여야 함 (지금 {len(hook)}자)")
 
 qs = s.get("common", []) + [q for d in DOMS for q in s.get("domains", {}).get(d, [])]
 ids = [q.get("id") for q in qs]

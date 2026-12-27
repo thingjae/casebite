@@ -397,10 +397,18 @@ function renderQuiz() {
   ${reportBox(q)}`;
 }
 
+function shareHook() {
+  const raw = sets[set.id] || {}, c = (raw.common || [])[0];
+  if (!c) return '';
+  if (c.hook) return c.hook;
+  const g = {}; for (const x of Object.values(sets)) Object.assign(g, x.glossary || {});
+  const first = String(c.prompt || '').replace(/\{\{([A-Za-z0-9_-]+)\}\}/g, (m, k) => g[k]?.term || m).split(/(?<=[.?!요])\s/)[0];
+  return first.length > 70 ? first.slice(0, 68) + '…' : first;
+}
 function shareText() {
   const qs = set.questions, right = qs.filter(q => res.answers[q.id]?.correct).length;
-  const d = set.date.slice(5).replace('-', '/');
-  return `기획 한 입 ${d}  ${right}/${qs.length} · ${domLabel(store.get('domain', null)).replace(/ · /g, '·')}\n${qs.map(q => res.answers[q.id] ? (res.answers[q.id].correct ? '🟩' : '🟥') : '⬜').join('')}\n모르는 용어 ${(res.unknown || []).length}개${challenge().active ? ` · 도장 ${challenge().count}/21` : ''}`;
+  const d = set.date.slice(5).replace('-', '/'), hook = shareHook();
+  return `기획 한 입 ${d} · ${qs.map(q => res.answers[q.id] ? (res.answers[q.id].correct ? '🟩' : '🟥') : '⬜').join('')} ${right}/${qs.length}${hook ? `\nQ. ${hook}` : ''}\n3분이면 풀어요 → ${location.origin}/?from=share`;
 }
 
 function renderSum() {
@@ -543,7 +551,7 @@ document.addEventListener('click', e => {
     t.disabled = true; return go().finally(() => { t.disabled = false; });
   }
   if (t.dataset.nlogout) { return fetch('/api/notion/logout', {method: 'POST', credentials: 'same-origin'}).finally(() => { notion.connected = false; notionMsg = '이 브라우저에서 노션 연결을 끊었어요. 노션 설정의 연결 목록에서도 지울 수 있어요.'; renderRecords(); }); }
-  if (t.dataset.share) { markShared(); renderStreak(); const m = $('#shareMsg'); navigator.clipboard?.writeText(shareText() + '\n' + location.href.split('#')[0]).then(() => { m.textContent = '복사했어요. 채팅방에 붙여 넣어 주세요.'; }, () => { m.textContent = '복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요: ' + shareText(); }); return; }
+  if (t.dataset.share) { markShared(); renderStreak(); const m = $('#shareMsg'); navigator.clipboard?.writeText(shareText()).then(() => { m.textContent = '복사했어요. 채팅방에 붙여 넣어 주세요.'; }, () => { m.textContent = '복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요: ' + shareText(); }); return; }
   if (t.dataset.opt) {
     const q = set.questions[idx];
     if (res.answers[q.id]) return;
@@ -585,7 +593,9 @@ async function start() {
   } catch (e) { $('#quiz').textContent = '문제 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; return; }
   if (!index.length) { $('#quiz').textContent = '아직 올라온 문제가 없어요.'; return; }
   renderStreak();
-  const nq = new URLSearchParams(location.search).get('notion');
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('from') === 'share') { track('share_visit'); history.replaceState(null, '', location.pathname + location.hash); }
+  const nq = qp.get('notion');
   if (nq) {
     history.replaceState(null, '', location.pathname);
     notionMsg = ({connected: '노션에 연결했어요.', denied: '노션 연결을 취소했어요.', no_page: '노션에서 기록을 넣을 페이지를 하나 이상 골라 주세요.', not_ready: '노션 저장은 준비 중이에요.', state: '연결 확인에 실패했어요. 다시 시도해 주세요.', error: '노션 연결 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.'})[nq] || '';
