@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노션 연동 개인정보 안내 · 기획 한 입</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f0,#0e0f0c);--card:light-dark(#fff,#181a15);--line:light-dark(#e2e5dc,#2c3027);--ink:light-dark(#0e0f0c,#f1f3ec);--mute:light-dark(#5c6356,#a2a99a);--lime:#9fe870;--forest:#163300}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
+h2{font-size:18px;font-weight:700;margin:28px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:20px}
+.sub{color:var(--mute)}
+a{color:var(--ink)}
+ul{padding-left:20px}
+.back{display:inline-block;margin-top:24px;background:var(--lime);color:var(--forest);border-radius:99px;padding:10px 20px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>노션 연동 개인정보 안내</h1>
+<p class="sub">기획 한 입(casebite)의 '노션에 저장' 기능을 쓸 때 어떤 정보가 어디에 남는지 적었어요. 최종 수정 2026년 12월 27일.</p>
+<div class="card">
+<h2>무엇을 받나요</h2>
+<ul>
+<li>노션에서 연결을 허락하면 노션이 접근 열쇠(토큰)와 워크스페이스 이름을 보내 줘요.</li>
+<li>노션 계정의 이메일·이름은 받지 않도록 설정했어요.</li>
+</ul>
+<h2>어디에 저장하나요</h2>
+<ul>
+<li>접근 열쇠는 암호화해서 <b>그 사용자의 브라우저 쿠키에만</b> 저장해요. 기획 한 입 서버나 데이터베이스에는 남지 않아요.</li>
+<li>풀이 기록과 도장은 처음부터 브라우저 저장소에만 있어요. '노션에 저장'을 누를 때만 그 내용이 서버를 거쳐 노션으로 바로 전달되고, 서버에는 보관하지 않아요.</li>
+</ul>
+<h2>노션에서 무엇을 하나요</h2>
+<ul>
+<li>연결할 때 직접 고른 페이지 아래에 '기획 한 입 공부 기록' 데이터베이스를 하나 만들어요.</li>
+<li>저장 버튼을 누를 때마다 그날 기록을 한 페이지로 넣어요. 같은 날짜를 다시 저장하면 이전 페이지를 휴지통으로 옮기고 새로 만들어요.</li>
+<li>그 밖의 페이지를 읽거나 바꾸지 않아요.</li>
+</ul>
+<h2>연결을 끊으려면</h2>
+<ul>
+<li>'도장·기록' 탭의 '연결 끊기'를 누르면 이 브라우저의 열쇠가 지워져요.</li>
+<li>노션 쪽 권한까지 없애려면 노션 설정의 연결(Connections) 목록에서 '기획 한 입'을 지워 주세요.</li>
+<li>노션에 저장된 기록은 사용자의 노션 페이지라, 지우지 않는 한 그대로 남아요.</li>
+</ul>
+<h2>문의</h2>
+<p>기획 한 입은 개인 프로젝트예요. 궁금한 점은 사이트의 신고 기능이나 오픈채팅방으로 알려 주세요.</p>
+</div>
+<a class="back" href="/">기획 한 입으로 돌아가기</a>
+</main>
+</body>
+</html>
