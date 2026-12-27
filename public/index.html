@@ -136,6 +136,9 @@ dl{margin:0}dt{font-weight:700;margin-top:12px}dt:first-child{margin-top:0}dd{ma
 .rtypes{display:grid;gap:6px;margin-bottom:12px}.rtypes label{display:flex;gap:8px;align-items:center;font-size:15px}
 .rlabel{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 .rbox textarea,.rbox input:not([type=radio]){width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.pastbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--forest);color:var(--lime);border-radius:16px;padding:10px 12px 10px 16px;margin-bottom:12px;font-weight:600;font-size:15px}
+.pastbar[hidden]{display:none}
+.pastbar button{background:var(--lime);color:var(--forest);border:0;border-radius:99px;padding:8px 14px;min-height:40px;font:inherit;font-weight:700;cursor:pointer}
 .stamps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0 6px}
 .stp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--mute);text-align:center;line-height:1.1}
 .stp.on{border:0;background:var(--lime);color:var(--forest);transform:rotate(-8deg)}
@@ -152,7 +155,7 @@ footer button{background:none;border:0;padding:0;color:var(--mute);text-decorati
 </style>
 <div id="tip" role="dialog" aria-label="용어 설명" hidden></div>
 <main class="wrap">
-  <section id="v-quiz"><div class="note" id="quiz">오늘 문제를 불러오는 중…</div></section>
+  <section id="v-quiz"><div id="pastbar" class="pastbar" hidden></div><div class="note" id="quiz">오늘 문제를 불러오는 중…</div></section>
   <section id="v-vocab" hidden><div id="vocab"></div></section>
   <section id="v-past" hidden><div id="past"></div></section>
   <section id="v-records" hidden><div id="records"></div></section>
@@ -360,8 +363,17 @@ function renderRole() {
     <div class="roles">${DOMS.map(([id, l]) => `<button type="button" data-dom="${id}">${esc(l)}</button>`).join('')}</div>`;
 }
 
+let todayId = null;
+const isPast = () => !!(set && todayId && set.id !== todayId);
+function syncPast() {
+  const pb = $('#pastbar'); if (!pb) return;
+  const past = isPast();
+  pb.hidden = !past;
+  if (past) pb.innerHTML = `<span>지난 문제 · ${esc(set.date.slice(5).replace('-', '/'))} · ${esc(set.title || '')}</span><button type="button" data-today="1">오늘 문제로</button>`;
+  if (view === 'quiz') for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', String(b.dataset.v === (past ? 'past' : 'quiz')));
+}
 function renderQuiz() {
-  closeTip();
+  closeTip(); syncPast();
   const box = $('#quiz');
   if (!set) return;
   if (!domLabel(store.get('domain', null))) return renderRole();
@@ -391,7 +403,7 @@ function renderQuiz() {
     <div class="bar">${bar}</div>
     <div class="qt">${rich(q.prompt)}</div>
     <div class="opts">${opts}</div>${fb}
-    <div class="row"><button class="btn ghost" type="button" data-prev="1" ${idx === 0 ? 'disabled' : ''}>이전</button><button class="btn" type="button" data-next="1">${idx === qs.length - 1 ? '오늘의 리포트' : '다음'}</button></div>
+    <div class="row"><button class="btn ghost" type="button" data-prev="1" ${idx === 0 ? 'disabled' : ''}>이전</button><button class="btn" type="button" data-next="1">${idx === qs.length - 1 ? (isPast() ? '리포트 보기' : '오늘의 리포트') : '다음'}</button></div>
   </div>
   <p class="hint">밑줄 친 용어를 누르면 뜻이 나와요. 누른 용어는 내 용어장에 모여요.</p>
   ${reportBox(q)}`;
@@ -421,7 +433,7 @@ function renderSum() {
   for (const q of wrong) for (const s of q.validity?.sources || []) { const u = safeUrl(s.url); if (u && !seen.has(u)) { seen.add(u); srcs.push({...s, url: u}); } }
   $('#quiz').className = '';
   $('#quiz').innerHTML = `<div class="card sum">
-    <div class="meta"><span>오늘의 리포트 · ${esc(set.date)}</span></div>
+    <div class="meta"><span>${isPast() ? '지난 문제 리포트' : '오늘의 리포트'} · ${esc(set.date)}</span></div>
     <h2>${done < n ? `${n}문항 중 ${done}문항을 풀었어요` : right === n ? `${n}문항 모두 맞혔어요` : `${n}문항 중 ${right}문항을 맞혔어요`}</h2>
     <div class="stats"><div class="stat"><b>${right}/${done || n}</b><span>맞힌 문항</span></div><div class="stat"><b>${un.length}</b><span>모르는 용어</span></div><div class="stat"><b>${challenge().active ? challenge().count : 0}<small style="font-size:.5em">/21</small></b><span>도장</span></div></div>
     ${done === n ? `<div class="share"><div><div class="sq">${qs.map((q, i) => `<button type="button" data-go="${i}" class="${res.answers[q.id].correct ? '' : 'no'}" aria-label="${i + 1}번 문항 ${res.answers[q.id].correct ? '정답' : '오답'}, 다시 보기">${i + 1}<b>${res.answers[q.id].correct ? '✓' : '✕'}</b></button>`).join('')}</div><p>문항별 정답(✓)·오답(✕)이에요. 누르면 그 문항으로 가요</p></div><button class="btn" type="button" data-share="1">결과 복사</button><div id="shareMsg" aria-live="polite" style="font-size:14px;width:100%"></div></div>
@@ -447,7 +459,7 @@ function renderVocab() {
 function renderPast() {
   const box = $('#past');
   box.className = 'list';
-  box.innerHTML = index.map(s => { const r = store.get('res:' + s.id, null), n = Object.keys(r?.answers || {}).length; const right = r ? Object.values(r.answers).filter(a => a.correct).length : 0; return `<button class="card past" type="button" data-set="${esc(s.id)}"><div class="meta"><span>${esc(s.date)}</span><span>${n ? `${right}/${n} 맞힘` : '아직 안 풂'}</span></div><h3 style="font-size:19px;font-weight:700;margin-top:4px">${esc(s.title || '')}</h3></button>`; }).join('') || '<div class="note">지난 문제가 아직 없어요.</div>';
+  box.innerHTML = index.filter(s => s.id <= today()).map(s => { const r = store.get('res:' + s.id, null), n = Object.keys(r?.answers || {}).length; const right = r ? Object.values(r.answers).filter(a => a.correct).length : 0; return `<button class="card past" type="button" data-set="${esc(s.id)}"><div class="meta"><span>${esc(s.date)}${s.id === todayId ? ' · 오늘' : ''}</span><span>${n ? `${right}/${n} 맞힘` : '아직 안 풂'}</span></div><h3 style="font-size:19px;font-weight:700;margin-top:4px">${esc(s.title || '')}</h3></button>`; }).join('') || '<div class="note">지난 문제가 아직 없어요.</div>';
 }
 
 
@@ -520,10 +532,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-k]') || e.target.closest('button');
   if (!t) return;
   if (t.id === 'roleBtn') { store.set('domain', null); setTab('quiz'); return renderQuiz(); }
-  if (t.closest('nav') && t.dataset.v) return setTab(t.dataset.v);
+  if (t.closest('nav') && t.dataset.v) { if (t.dataset.v === 'quiz' && isPast()) return open(todayId).then(() => { setTab('quiz'); syncPast(); }); return setTab(t.dataset.v); }
   if (t.dataset.dom) { track('domain', {d: t.dataset.dom}); store.set('domain', t.dataset.dom); return set ? open(set.id) : null; }
   if (t.dataset.learn) { const l = store.get('learned', {}); l[t.dataset.learn] = !l[t.dataset.learn]; store.set('learned', l); return renderVocab(); }
-  if (t.dataset.set) { open(t.dataset.set); return setTab('quiz'); }
+  if (t.dataset.set) { view = 'quiz'; return open(t.dataset.set).then(() => { setTab('quiz'); syncPast(); scrollTo(0, 0); }); }
+  if (t.dataset.today) { return open(todayId).then(() => { setTab('quiz'); syncPast(); scrollTo(0, 0); }); }
   if (!set) return;
   if (inTip) {
     if (t.dataset.tk) { const k = t.dataset.tk; if (k !== tipStack[tipStack.length - 1]) { tipStack.push(k); markUnknown(k); drawTip(); } return; }
@@ -602,6 +615,7 @@ async function start() {
     if (nq === 'connected') track('notion_connected');
   }
   const t = today(), pick = index.find(s => s.id <= t) || index[index.length - 1];
+  todayId = pick.id;
   await open(pick.id);
   Promise.all(index.slice(0, 30).map(s => load(s.id).catch(() => null)));
   if (nq) {
