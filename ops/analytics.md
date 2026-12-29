@@ -37,3 +37,7 @@
 - 지인 개인 메시지: `?utm_source=dm`
 - 링크드인·스레드: `?utm_source=linkedin` / `?utm_source=threads`
 - 결과 공유 글: `?from=share&utm_source=share_result` (자동)
+
+## 대시보드
+- 기획 한 입 · 매일 보는 판: https://app.amplitude.com/analytics/proud-forest-725414/dashboard/82n1gphu (차트 6개)
+- 2026-12-29 연결 확인 때 테스트 기기 1대가 데이터에 들어감 (utm_source=setup_test, Setup Test 이벤트). 그 브라우저는 이후 수집 제외(opt-out).
