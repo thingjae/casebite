@@ -13,7 +13,7 @@
 | Term Marked Unknown | term | 용어를 '모름'으로 처음 표시할 때 |
 | Set Completed | correct, total, domain, unknown_terms, seconds | 세 문항을 다 풀었을 때 (세트당 1회) |
 | Result Shared | correct, total | 결과 복사를 누를 때마다 |
-| Share Link Visited | (UTM·리퍼러 자동) | 공유 링크(?from=share)로 들어왔을 때 |
+| Share Link Visited | (utm_source=share_result 자동) | 공유 링크(?from=share&utm_source=share_result)로 들어왔을 때 |
 | Stamp Earned | stamps, reason | 풀이로 도장이 늘 때 |
 | Share Bonus Earned | | 첫 공유로 보너스 도장을 받을 때 |
 | Challenge Completed | stamps | 21칸을 채웠을 때 |
@@ -36,4 +36,4 @@
 - 오픈채팅방: `?utm_source=openchat`
 - 지인 개인 메시지: `?utm_source=dm`
 - 링크드인·스레드: `?utm_source=linkedin` / `?utm_source=threads`
-- 결과 공유 글: `?from=share` (자동)
+- 결과 공유 글: `?from=share&utm_source=share_result` (자동)

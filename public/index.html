@@ -436,7 +436,7 @@ function shareHook() {
 function shareText() {
   const qs = set.questions, right = qs.filter(q => res.answers[q.id]?.correct).length;
   const d = set.date.slice(5).replace('-', '/'), hook = shareHook();
-  return `기획 한 입 ${d} · ${qs.map(q => res.answers[q.id] ? (res.answers[q.id].correct ? '🟩' : '🟥') : '⬜').join('')} ${right}/${qs.length}${hook ? `\nQ. ${hook}` : ''}\n3분이면 풀어요 → ${location.origin}/?from=share`;
+  return `기획 한 입 ${d} · ${qs.map(q => res.answers[q.id] ? (res.answers[q.id].correct ? '🟩' : '🟥') : '⬜').join('')} ${right}/${qs.length}${hook ? `\nQ. ${hook}` : ''}\n3분이면 풀어요 → ${location.origin}/?from=share&utm_source=share_result`;
 }
 
 function renderSum() {
@@ -665,7 +665,7 @@ async function start() {
   checkNotion();
   ampInit();
   const qp = new URLSearchParams(location.search);
-  if (qp.get('from') === 'share') { track('share_visit'); amp('Share Link Visited'); history.replaceState(null, '', location.pathname + location.hash); }
+  if (qp.get('from') === 'share') { track('share_visit'); amp('Share Link Visited'); qp.delete('from'); const rest = qp.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
   const nq = qp.get('notion');
   if (nq) {
     history.replaceState(null, '', location.pathname);
