@@ -237,7 +237,7 @@ function challenge() {
   const left = Math.max(0, Math.round((new Date(end + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5) + 1);
   return {active: true, start: c.start, end, stamped, bonus, shared: !!c.shared, count, left, done: count >= GOAL, expired: t > end && count < GOAL};
 }
-function markShared() { const c = store.get('ch', {}) || {}; if (!c.shared) { c.shared = true; store.set('ch', c); track('bonus_share'); } }
+function markShared() { const c = store.get('ch', {}) || {}; if (!c.shared) { c.shared = true; store.set('ch', c); track('bonus_share'); amp('Share Bonus Earned'); } }
 function renderStreak() { const ch = challenge(), el = $('#streak'); el.hidden = !ch.active; el.textContent = ch.done ? '21칸 완주' : `도장 ${ch.count}/${GOAL}`; }
 
 function recordOf(raw, r) {
@@ -301,14 +301,14 @@ async function checkNotion() {
   document.documentElement.dataset.notion = notion.ready ? '1' : '0';
 }
 async function saveNotion(recs, el) {
-  if (!notion.connected) { track('notion_connect'); location.href = '/api/notion/login'; return; }
+  if (!notion.connected) { track('notion_connect'); amp('Notion Connect Started'); location.href = '/api/notion/login'; return; }
   if (!recs.length) { el.textContent = '저장할 기록이 아직 없어요. 오늘 문제를 먼저 풀어 주세요.'; return; }
   el.textContent = `노션에 ${recs.length}일치를 저장하는 중이에요…`;
   try {
     const r = await fetch('/api/notion/save', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-Requested-With': 'casebite'}, body: JSON.stringify({records: recs})});
     const d = await r.json().catch(() => ({}));
     const sv = store.get('nsaved', {}); for (const dt of d.saved || []) sv[dt] = new Date().toISOString(); store.set('nsaved', sv);
-    if (r.ok) { track('notion_save', {n: (d.saved || []).length}); el.textContent = `노션 '기획 한 입 공부 기록'에 ${(d.saved || []).length}일치를 저장했어요.`; return; }
+    if (r.ok) { track('notion_save', {n: (d.saved || []).length}); amp('Notion Saved', {days: (d.saved || []).length}); el.textContent = `노션 '기획 한 입 공부 기록'에 ${(d.saved || []).length}일치를 저장했어요.`; return; }
     if (d.error === 'not_connected') { notion.connected = false; el.textContent = '노션 연결이 끊겼어요. 다시 연결해 주세요.'; if (view === 'records') renderRecords(); return; }
     if (d.error === 'no_page') { el.textContent = '노션에서 기록을 넣을 페이지를 하나 이상 골라 주세요. 연결을 끊고 다시 연결하면 고를 수 있어요.'; return; }
     el.textContent = `일부만 저장했어요(${(d.saved || []).length}일). 잠시 뒤 다시 눌러 주세요.`;
@@ -506,16 +506,47 @@ async function sendReport(form) {
       set: set.id, q: q.id, dom: store.get('domain', '') || '', type: form.querySelector('[name=rtype]:checked')?.value || '기타',
       content, contact: form.querySelector('#rcontact').value.trim(), website: form.querySelector('[name=website]').value})});
     if (!r.ok) throw new Error(r.status);
-    track('report', {q: q.id});
+    track('report', {q: q.id}); amp('Question Reported', {question_id: q.id});
     form.outerHTML = '<p class="hint" role="status">신고가 접수됐어요. 고맙습니다.</p>';
     reportOpen = null;
   } catch (e) { msg.textContent = '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'; btn.disabled = false; }
 }
-function track(name, data) { try { window.va?.('event', {name, data}); window.gtag?.('event', name, data || {}); } catch (e) {} }
+function track(name, data) { try { window.va?.('event', {name, data}); } catch (e) {} }
+// 행동 분석(앰플리튜드): 운영 주소에서만, 키가 설정돼 있을 때만 켠다
+const AMP_HOSTS = ['casebite-one.vercel.app'], AMP_SRC = '/vendor/amplitude-2.55.3.min.js';
+let ampQ = [], ampReady = false, ampOff = !AMP_HOSTS.includes(location.hostname);
+function ampInit() {
+  if (ampOff) return;
+  fetch('/api/config').then(r => r.json()).then(c => {
+    if (!c.amplitudeKey) { ampOff = true; ampQ = []; return; }
+    const sc = document.createElement('script'); sc.src = AMP_SRC; sc.async = true;
+    sc.onload = () => { try {
+      window.amplitude.init(c.amplitudeKey, {
+        autocapture: {attribution: true, pageViews: true, sessions: true, fileDownloads: true, formInteractions: false, elementInteractions: false},
+        identityStorage: 'localStorage', trackingOptions: {ipAddress: false}
+      });
+      ampReady = true; ampQ.forEach(([n, p]) => window.amplitude.track(n, p)); ampQ = []; ampUser();
+    } catch (e) { ampOff = true; } };
+    sc.onerror = () => { ampOff = true; ampQ = []; };
+    document.head.appendChild(sc);
+  }).catch(() => { ampOff = true; ampQ = []; });
+}
+function amp(name, props) {
+  if (ampOff) return;
+  const p = {set_id: set?.id, is_today: set ? set.id === todayId : undefined, ...(props || {})};
+  Object.keys(p).forEach(k => { if (p[k] == null) delete p[k]; });
+  if (ampReady) { try { window.amplitude.track(name, p); } catch (e) {} } else if (ampQ.length < 60) ampQ.push([name, p]);
+}
+function ampUser() {
+  if (!ampReady) return;
+  try { const ch = challenge(), id = new window.amplitude.Identify();
+    id.set('preferred_domain', store.get('domain', null) || 'none'); id.set('stamps', ch.active ? ch.count : 0); id.set('challenge_done', !!ch.done);
+    window.amplitude.identify(id); } catch (e) {}
+}
 let tipStack = [], tipAnchor = null;
 function closeTip() { tipStack = []; tipAnchor = null; $('#tip').hidden = true; }
 function markTerms(k, on) { document.querySelectorAll('[data-k],[data-tk]').forEach(x => { if ((x.dataset.k || x.dataset.tk) === k) x.classList.toggle('un', on); }); }
-function markUnknown(k) { if (!res.unknown.includes(k)) { res.unknown.push(k); save(); } markTerms(k, true); }
+function markUnknown(k) { if (!res.unknown.includes(k)) { res.unknown.push(k); save(); amp('Term Marked Unknown', {term: k}); } markTerms(k, true); }
 function drawTip() {
   const tip = $('#tip'), k = tipStack[tipStack.length - 1], t = G()[k];
   if (!t || !tipAnchor?.isConnected) return closeTip();
@@ -548,11 +579,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-k]') || e.target.closest('button');
   if (!t) return;
   if (t.id === 'roleBtn') { store.set('domain', null); setTab('quiz'); return renderQuiz(); }
-  if (t.closest('nav') && t.dataset.v) { if (t.dataset.v === 'quiz' && isPast()) return open(todayId).then(() => { setTab('quiz'); syncPast(); }); return setTab(t.dataset.v); }
-  if (t.dataset.dom) { track('domain', {d: t.dataset.dom}); store.set('domain', t.dataset.dom); return set ? open(set.id) : null; }
+  if (t.closest('nav') && t.dataset.v) { if (t.dataset.v === 'quiz' && isPast()) return open(todayId, 'today_tab').then(() => { setTab('quiz'); syncPast(); }); return setTab(t.dataset.v); }
+  if (t.dataset.dom) { track('domain', {d: t.dataset.dom}); amp('Domain Selected', {domain: t.dataset.dom, first_time: !store.get('domain', null)}); store.set('domain', t.dataset.dom); ampUser(); return set ? open(set.id, 'domain') : null; }
   if (t.dataset.learn) { const l = store.get('learned', {}); l[t.dataset.learn] = !l[t.dataset.learn]; store.set('learned', l); return renderVocab(); }
-  if (t.dataset.set) { view = 'quiz'; return open(t.dataset.set).then(() => { setTab('quiz'); syncPast(); scrollTo(0, 0); }); }
-  if (t.dataset.today) { return open(todayId).then(() => { setTab('quiz'); syncPast(); scrollTo(0, 0); }); }
+  if (t.dataset.set) { view = 'quiz'; return open(t.dataset.set, 'past_list').then(() => { setTab('quiz'); syncPast(); scrollTo(0, 0); }); }
+  if (t.dataset.today) { return open(todayId, 'today_button').then(() => { setTab('quiz'); syncPast(); scrollTo(0, 0); }); }
   if (!set) return;
   if (inTip) {
     if (t.dataset.tk) { const k = t.dataset.tk; if (k !== tipStack[tipStack.length - 1]) { tipStack.push(k); markUnknown(k); drawTip(); } return; }
@@ -564,13 +595,13 @@ document.addEventListener('click', e => {
   if (t.dataset.report) { reportOpen = t.dataset.report; renderQuiz(); return document.getElementById('rcontent')?.focus(); }
   if (t.dataset.rcancel) { reportOpen = null; return renderQuiz(); }
   if (t.dataset.v2) return setTab(t.dataset.v2);
-  if (t.dataset.chreset) { store.set('ch', {after: today(), shared: false}); track('challenge_reset'); return renderRecords(); }
+  if (t.dataset.chreset) { store.set('ch', {after: today(), shared: false}); track('challenge_reset'); amp('Challenge Reset'); return renderRecords(); }
   if (t.dataset.rcopy) {
     const el = t.dataset.rcopy === 'today' ? $('#todayMsg') : $('#recMsg');
-    if (t.dataset.rcopy === 'today') { if (!set) return; track('record_copy', {s: 'today'}); return copy(toMd([recordOf(sets[set.id] || set, res)]), el, '복사했어요. 노션이나 메모 앱에 붙여 넣어 주세요.'); }
-    return allRecords().then(r => { track('record_copy', {s: 'all', n: r.length}); copy(toMd(r), el, `${r.length}일치를 복사했어요. 노션이나 메모 앱에 붙여 넣어 주세요.`); });
+    if (t.dataset.rcopy === 'today') { if (!set) return; track('record_copy', {s: 'today'}); amp('Record Exported', {method: 'copy_today', days: 1}); return copy(toMd([recordOf(sets[set.id] || set, res)]), el, '복사했어요. 노션이나 메모 앱에 붙여 넣어 주세요.'); }
+    return allRecords().then(r => { track('record_copy', {s: 'all', n: r.length}); amp('Record Exported', {method: 'copy_all', days: r.length}); copy(toMd(r), el, `${r.length}일치를 복사했어요. 노션이나 메모 앱에 붙여 넣어 주세요.`); });
   }
-  if (t.dataset.rdl) return allRecords().then(r => { track('record_download', {f: t.dataset.rdl}); t.dataset.rdl === 'md' ? download(`기획한입-기록-${today()}.md`, toMd(r), 'text/markdown;charset=utf-8') : download(`기획한입-기록-${today()}.csv`, toCsv(r), 'text/csv;charset=utf-8'); });
+  if (t.dataset.rdl) return allRecords().then(r => { track('record_download', {f: t.dataset.rdl}); amp('Record Exported', {method: t.dataset.rdl, days: r.length}); t.dataset.rdl === 'md' ? download(`기획한입-기록-${today()}.md`, toMd(r), 'text/markdown;charset=utf-8') : download(`기획한입-기록-${today()}.csv`, toCsv(r), 'text/csv;charset=utf-8'); });
   if (t.dataset.nsave) {
     const el = t.dataset.nsave === 'today' ? $('#todayMsg') : $('#recMsg');
     const go = async () => { if (!notion.checked) await checkNotion(); if (!notion.ready) { el.textContent = '노션 저장은 준비 중이에요. 기록 복사를 써 주세요.'; return; }
@@ -580,13 +611,21 @@ document.addEventListener('click', e => {
     t.disabled = true; return go().finally(() => { t.disabled = false; });
   }
   if (t.dataset.nlogout) { return fetch('/api/notion/logout', {method: 'POST', credentials: 'same-origin'}).finally(() => { notion.connected = false; notionMsg = '이 브라우저에서 노션 연결을 끊었어요. 노션 설정의 연결 목록에서도 지울 수 있어요.'; renderRecords(); }); }
-  if (t.dataset.share) { markShared(); renderStreak(); const m = $('#shareMsg'); navigator.clipboard?.writeText(shareText()).then(() => { m.textContent = '복사했어요. 채팅방에 붙여 넣어 주세요.'; }, () => { m.textContent = '복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요: ' + shareText(); }); return; }
+  if (t.dataset.share) { amp('Result Shared', {correct: set ? set.questions.filter(q => res.answers[q.id]?.correct).length : 0, total: set?.questions.length}); markShared(); renderStreak(); ampUser(); const m = $('#shareMsg'); navigator.clipboard?.writeText(shareText()).then(() => { m.textContent = '복사했어요. 채팅방에 붙여 넣어 주세요.'; }, () => { m.textContent = '복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요: ' + shareText(); }); return; }
   if (t.dataset.opt) {
     const q = set.questions[idx];
     if (res.answers[q.id]) return;
     res.answers[q.id] = {choice: t.dataset.opt, correct: t.dataset.opt === q.answer, at: new Date().toISOString()};
     track('answer', {q: q.id, ok: res.answers[q.id].correct});
-    if (Object.keys(res.answers).length === set.questions.length && !res.finishedAt) { res.finishedAt = new Date().toISOString(); track('finish', {set: set.id}); }
+    const nAns = Object.keys(res.answers).length;
+    amp('Question Answered', {question_id: q.id, position: idx + 1, answered_count: nAns, kind: q._dom ? 'domain' : 'common', domain: store.get('domain', null) || 'none', is_correct: res.answers[q.id].correct, choice: t.dataset.opt});
+    if (nAns === set.questions.length && !res.finishedAt) {
+      res.finishedAt = new Date().toISOString(); track('finish', {set: set.id});
+      const ats = Object.values(res.answers).map(a => Date.parse(a.at)).filter(Boolean);
+      const before = challenge().count;
+      amp('Set Completed', {correct: Object.values(res.answers).filter(a => a.correct).length, total: set.questions.length, domain: store.get('domain', null) || 'none', unknown_terms: res.unknown.length, seconds: ats.length ? Math.round((Math.max(...ats) - Math.min(...ats)) / 1000) : 0});
+      setTimeout(() => { const ch = challenge(); if (ch.active && ch.count > before) amp('Stamp Earned', {stamps: ch.count, reason: 'solve'}); if (ch.done && before < GOAL) amp('Challenge Completed', {stamps: ch.count}); ampUser(); }, 0);
+    }
     save(); return renderQuiz();
   }
   if (t.dataset.prev) { reportOpen = null; idx = Math.max(0, idx - 1); return renderQuiz(); }
@@ -602,7 +641,7 @@ async function load(id) {
   if (!Array.isArray(s.questions) && !Array.isArray(s.common)) throw new Error('bad set');
   sets[id] = s; return s;
 }
-async function open(id) {
+async function open(id, src = 'other') {
   try {
     const raw = await load(id), dom = store.get('domain', null);
     const mine = ((raw.domains || {})[dom] || []).map(q => ({...q, _dom: domLabel(dom)}));
@@ -612,6 +651,7 @@ async function open(id) {
     const first = set.questions.findIndex(q => !res.answers[q.id]);
     idx = first < 0 ? set.questions.length : first;
     renderQuiz();
+    if (src !== 'domain') amp('Set Opened', {set_id: id, is_today: id === todayId, source: src, answered: Object.keys(res.answers).length, completed: !!res.finishedAt});
   } catch (e) { $('#quiz').className = 'note'; $('#quiz').textContent = '문제를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; }
 }
 async function start() {
@@ -623,17 +663,18 @@ async function start() {
   if (!index.length) { $('#quiz').textContent = '아직 올라온 문제가 없어요.'; return; }
   renderStreak();
   checkNotion();
+  ampInit();
   const qp = new URLSearchParams(location.search);
-  if (qp.get('from') === 'share') { track('share_visit'); history.replaceState(null, '', location.pathname + location.hash); }
+  if (qp.get('from') === 'share') { track('share_visit'); amp('Share Link Visited'); history.replaceState(null, '', location.pathname + location.hash); }
   const nq = qp.get('notion');
   if (nq) {
     history.replaceState(null, '', location.pathname);
     notionMsg = ({connected: '노션에 연결했어요.', denied: '노션 연결을 취소했어요.', no_page: '노션에서 기록을 넣을 페이지를 하나 이상 골라 주세요.', not_ready: '노션 저장은 준비 중이에요.', state: '연결 확인에 실패했어요. 다시 시도해 주세요.', error: '노션 연결 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.'})[nq] || '';
-    if (nq === 'connected') track('notion_connected');
+    if (nq === 'connected') { track('notion_connected'); amp('Notion Connected'); }
   }
   const t = today(), pick = index.find(s => s.id <= t) || index[index.length - 1];
   todayId = pick.id;
-  await open(pick.id);
+  await open(pick.id, 'start');
   Promise.all(index.slice(0, 30).map(s => load(s.id).catch(() => null)));
   if (nq) {
     setTab('records');
