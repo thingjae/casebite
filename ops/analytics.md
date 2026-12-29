@@ -1,6 +1,6 @@
 # 기획 한 입 · 이벤트 정의서 (Amplitude)
 
-- 수집 조건: 운영 주소(casebite-one.vercel.app)에서만, Vercel 환경변수 `AMPLITUDE_API_KEY`가 있을 때만.
+- 수집 조건: 운영 주소(casebite-one.vercel.app)에서만. 키는 api/config.js 기본값(공개 API Key), 환경변수 `AMPLITUDE_API_KEY`가 있으면 그 값 우선. 프로젝트: proud-forest-725414 (US)
 - SDK: Browser SDK 2.55.3을 `public/vendor/`에 직접 둠. 기기 ID는 localStorage, IP 저장 안 함.
 - 자동 수집: 유입(UTM·리퍼러), 페이지 조회, 세션, 파일 다운로드. 클릭·폼 자동 수집은 끔.
 - 모든 이벤트 공통 속성: `set_id`(세트 날짜), `is_today`(오늘 세트인지)
